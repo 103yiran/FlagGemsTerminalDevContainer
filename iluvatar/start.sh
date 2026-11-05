@@ -30,16 +30,6 @@ platform_hardware_args() {
     done
 }
 
-# ── Platform extra mounts ─────────────────────────────────────────
-# Iluvatar requires the corex runtime directory from the host.
-ILUVATAR_EXTRA_MOUNTS=(-v /usr/local/corex:/usr/local/corex:ro)
-
-# Override _run_container to inject the extra mount before calling the base.
-# We patch REPO_MOUNT_ARGS after parsing so lib_main picks it up transparently.
-_iluvatar_patch_mounts() {
-    REPO_MOUNT_ARGS=("${ILUVATAR_EXTRA_MOUNTS[@]}" "${REPO_MOUNT_ARGS[@]}")
-}
-
 # ── Load shared logic ─────────────────────────────────────────────
 # shellcheck source=../common/lib.sh
 source "${REPO_ROOT}/common/lib.sh"
@@ -53,9 +43,6 @@ _iluvatar_lib_main() {
     local repo_root="$1"; shift
 
     _parse_args "$@"
-
-    # Inject Iluvatar-specific mounts after _parse_args but before container creation
-    _iluvatar_patch_mounts
 
     if [[ "$SSH_MODE" == "agent" ]]; then
         _ensure_ssh_agent
