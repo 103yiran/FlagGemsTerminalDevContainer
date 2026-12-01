@@ -459,38 +459,32 @@ fi
 # Same stalled-proxy risk as the nvim download above: bound each attempt
 # with --max-time/timeout and retry rather than hang indefinitely.
 #
-# Resolve the current Active LTS version from the official Node.js release
-# index at build time (mirrors have no \"latest\" alias directory to curl
-# directly), then download the matching tarball — Aliyun mirror first, with
-# Tsinghua as fallback if Aliyun returns 404 or stalls (Aliyun can lag a
-# few days behind a new LTS release). Falls back to a pinned known-good
-# version if the index lookup fails, so a flaky nodejs.org doesn't break
-# the whole build.
-_node_fallback_version=v26.13.0
-# index.json has one release object per line, newest first. Keep only lines
-# where \"lts\" is a non-false string (i.e. an Active LTS release) and take
-# the version from the first (newest) match.
-_node_version=\$(curl -fsSL --connect-timeout 10 --max-time 20 \
-        https://nodejs.org/dist/index.json 2>/dev/null \
-    | grep '\"lts\":\"' \
-    | head -1 \
-    | grep -o '\"version\":\"[^\"]*\"' \
-    | cut -d'\"' -f4)
-if [ -z \"\$_node_version\" ]; then
-    echo \"WARNING: could not resolve latest Node.js LTS version, falling back to \${_node_fallback_version}\"
-    _node_version=\$_node_fallback_version
-else
-    echo \"Resolved latest Node.js LTS version: \${_node_version}\"
-fi
+# Resolve the latest LTS release directly from each domestic mirror's index.
+# The tarball then comes from the same mirror, which avoids a race where
+# nodejs.org publishes a release before mirrors synchronize it, and keeps the
+# large archive download off the official site.
 _node_arch=\$(uname -m | sed 's/aarch64/arm64/;s/x86_64/x64/')
-# Aliyun can lag behind a new LTS release; Tsinghua mirrors nodejs.org/dist
-# more promptly, so try it whenever Aliyun 404s or stalls.
+# Aliyun and Tsinghua can both lag behind a new LTS release. Restrict archive
+# downloads to these domestic mirrors; each mirror supplies its own version.
 _node_mirrors=(
     \"https://mirrors.aliyun.com/nodejs-release\"
     \"https://mirrors.tuna.tsinghua.edu.cn/nodejs-release\"
 )
 _node_fetched=false
 for _node_mirror in \"\${_node_mirrors[@]}\"; do
+    # index.json is newest-first. A non-false string lts field denotes an LTS
+    # release, so its first match is the newest LTS available from this mirror.
+    _node_version=\$(curl -fsSL --connect-timeout 10 --max-time 20 \
+        \"\${_node_mirror}/index.json\" 2>/dev/null \
+        | grep '\"lts\":\"' \
+        | head -1 \
+        | grep -o '\"version\":\"[^\"]*\"' \
+        | cut -d'\"' -f4)
+    if [ -z \"\$_node_version\" ]; then
+        echo \"WARNING: could not resolve the latest Node.js LTS version from \${_node_mirror}, trying next mirror...\"
+        continue
+    fi
+    echo \"Resolved latest mirror-available Node.js LTS version: \${_node_version} (\${_node_mirror})\"
     for _node_try in 1 2 3; do
         rm -f /tmp/node.tar.xz
         if timeout 90 curl -fsSL --connect-timeout 15 --max-time 90 \
@@ -500,14 +494,14 @@ for _node_mirror in \"\${_node_mirrors[@]}\"; do
             _node_fetched=true
             break
         fi
-        echo \"node download attempt \${_node_try}/3 from \${_node_mirror} failed or stalled, retrying...\"
+        echo \"node download attempt \${_node_try}/3 for \${_node_version} from \${_node_mirror} failed or stalled, retrying...\"
         sleep 5
     done
     \$_node_fetched && break
-    echo \"node download from \${_node_mirror} failed after 3 attempts, trying next mirror...\"
+    echo \"node download of \${_node_version} from \${_node_mirror} failed after 3 attempts, trying next mirror...\"
 done
 if ! \$_node_fetched; then
-    echo 'ERROR: node download failed from all mirrors' >&2
+    echo 'ERROR: node download failed from all domestic mirrors' >&2
     exit 1
 fi
 tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1
