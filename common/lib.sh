@@ -460,10 +460,12 @@ fi
 # with --max-time/timeout and retry rather than hang indefinitely.
 #
 # Resolve the current Active LTS version from the official Node.js release
-# index at build time (the Aliyun mirror has no \"latest\" alias directory to
-# curl directly), then download the matching tarball from the Aliyun mirror
-# as before. Falls back to a pinned known-good version if the index lookup
-# fails, so a flaky nodejs.org doesn't break the whole build.
+# index at build time (mirrors have no \"latest\" alias directory to curl
+# directly), then download the matching tarball — Aliyun mirror first, with
+# Tsinghua as fallback if Aliyun returns 404 or stalls (Aliyun can lag a
+# few days behind a new LTS release). Falls back to a pinned known-good
+# version if the index lookup fails, so a flaky nodejs.org doesn't break
+# the whole build.
 _node_fallback_version=v26.13.0
 # index.json has one release object per line, newest first. Keep only lines
 # where \"lts\" is a non-false string (i.e. an Active LTS release) and take
@@ -481,21 +483,31 @@ else
     echo \"Resolved latest Node.js LTS version: \${_node_version}\"
 fi
 _node_arch=\$(uname -m | sed 's/aarch64/arm64/;s/x86_64/x64/')
+# Aliyun can lag behind a new LTS release; Tsinghua mirrors nodejs.org/dist
+# more promptly, so try it whenever Aliyun 404s or stalls.
+_node_mirrors=(
+    \"https://mirrors.aliyun.com/nodejs-release\"
+    \"https://mirrors.tuna.tsinghua.edu.cn/nodejs-release\"
+)
 _node_fetched=false
-for _node_try in 1 2 3; do
-    rm -f /tmp/node.tar.xz
-    if timeout 90 curl -fsSL --connect-timeout 15 --max-time 90 \
-        \"https://mirrors.aliyun.com/nodejs-release/\${_node_version}/node-\${_node_version}-linux-\${_node_arch}.tar.xz\" \
-        -o /tmp/node.tar.xz \
-        && [ -s /tmp/node.tar.xz ]; then
-        _node_fetched=true
-        break
-    fi
-    echo \"node download attempt \${_node_try}/3 failed or stalled, retrying...\"
-    sleep 5
+for _node_mirror in \"\${_node_mirrors[@]}\"; do
+    for _node_try in 1 2 3; do
+        rm -f /tmp/node.tar.xz
+        if timeout 90 curl -fsSL --connect-timeout 15 --max-time 90 \
+            \"\${_node_mirror}/\${_node_version}/node-\${_node_version}-linux-\${_node_arch}.tar.xz\" \
+            -o /tmp/node.tar.xz \
+            && [ -s /tmp/node.tar.xz ]; then
+            _node_fetched=true
+            break
+        fi
+        echo \"node download attempt \${_node_try}/3 from \${_node_mirror} failed or stalled, retrying...\"
+        sleep 5
+    done
+    \$_node_fetched && break
+    echo \"node download from \${_node_mirror} failed after 3 attempts, trying next mirror...\"
 done
 if ! \$_node_fetched; then
-    echo 'ERROR: node download failed after 3 attempts' >&2
+    echo 'ERROR: node download failed from all mirrors' >&2
     exit 1
 fi
 tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1
@@ -540,11 +552,11 @@ sudo -u '${_username}' sh -c '
 #
 # amd64: pulled from the Snap Store API directly (api.snapcraft.io), bypassing
 # snapd/snap-confine entirely — this container has no systemd/init, and
-# `snap install` fails here with \"cannot mount squashfs image\" because
+# \`snap install\` fails here with \"cannot mount squashfs image\" because
 # mounting a squashfs filesystem needs privileges this container doesn't
 # have. Instead we download the raw .snap (itself just a squashfs image) and
 # unsquashfs it — a plain filesystem extraction, no mount(2) call involved —
-# then lift out bin/agy. Confirmed by `ldd` that it only depends on standard
+# then lift out bin/agy. Confirmed by \`ldd\` that it only depends on standard
 # glibc libs (libc/libm/libpthread/libdl/librt/libresolv), so the extracted
 # binary runs standalone with no need to carry along the snap's bundled
 # \$SNAP/usr/lib tree.
@@ -558,7 +570,7 @@ sudo -u '${_username}' sh -c '
 # Both paths verify the download before trusting it — a stalled connection
 # can deliver a truncated squashfs/gzip stream that curl still reports as a
 # 200 with partial bytes (seen in practice on both the Snap Store and GitHub
-# downloads). `unsquashfs -l` / `tar -tzf` list the archive without
+# downloads). \`unsquashfs -l\` / \`tar -tzf\` list the archive without
 # extracting, which is enough to detect truncation; on failure the attempt is
 # retried rather than installing a half-written binary.
 _agy_install_from_snap() {
