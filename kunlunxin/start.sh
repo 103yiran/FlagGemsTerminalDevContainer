@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # kunlunxin/start.sh — launch the FlagGems Kunlunxin development container.
 #
-# Base image:  harbor.baai.ac.cn/flagos-runtime/flagos-runtime-kunlunxin-xre5.37.1:2.2.0
+# Base image:  harbor.baai.ac.cn/flagos-runtime/flagos-runtime-kunlunxin-xre5.37.1:2.3.0
 #              (toolkit xre5.37.1; dev image flaggems-kunlunxin:dev)
 #
 # Options and examples:  ./kunlunxin/start.sh --help
@@ -18,7 +18,7 @@ readonly FLAGGEMS_ROOT="$(cd "$SCRIPT_DIR/../../FlagGems" && pwd)"
 # ── Platform identity ─────────────────────────────────────────────
 PLATFORM="kunlunxin"
 TOOLKIT_VERSION="${TOOLKIT_VERSION:-xre5.37.1}"
-BASE_IMAGE_TAG="${BASE_IMAGE_TAG:-2.2.0}"
+BASE_IMAGE_TAG="${BASE_IMAGE_TAG:-2.3.0}"
 
 # ── Platform hardware flags ───────────────────────────────────────
 # Expose all 8 Kunlunxin XPU devices (/dev/xpu0 .. /dev/xpu7) plus the
