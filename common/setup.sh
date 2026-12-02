@@ -259,23 +259,8 @@ require("lazy").setup({
 })
 LUA
 
-        # ── Disable plugins that require the tree-sitter CLI binary ───
-        mkdir -p "${HOME}/.config/nvim/lua/plugins"
-        cat > "${HOME}/.config/nvim/lua/plugins/no-treesitter-cli.lua" << 'LUA'
--- Disable tree-sitter features that require the CLI binary.
-return {
-  -- Disable nvim-treesitter-playground (requires tree-sitter CLI)
-  { "nvim-treesitter/playground", enabled = false },
-  -- Keep nvim-treesitter itself but disable auto-install and build
-  {
-    "nvim-treesitter/nvim-treesitter",
-    opts = {
-      auto_install = false,  -- Don't auto-install parsers (needs tree-sitter CLI)
-    },
-    build = nil,  -- Disable the :TSUpdate command (needs tree-sitter CLI)
-  },
-}
-LUA
+        # tree-sitter-cli is installed globally during image build, so
+        # nvim-treesitter can compile and update parsers normally.
 
         info "Syncing LazyVim plugins (this may take a while)..."
 

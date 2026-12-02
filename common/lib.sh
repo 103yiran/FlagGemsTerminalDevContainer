@@ -519,7 +519,7 @@ rm /tmp/node.tar.xz
 #      still terminates for the next retry instead of hanging indefinitely.
 _npm_installed=false
 for _npm_try in 1 2 3; do
-    if timeout --kill-after=10 600 npm install -g @anthropic-ai/claude-code @openai/codex \
+    if timeout --kill-after=10 600 npm install -g @anthropic-ai/claude-code @openai/codex tree-sitter-cli \
         --registry https://registry.npmmirror.com \
         --fetch-timeout=60000 --fetch-retries=2 \
         --fetch-retry-mintimeout=5000 --fetch-retry-maxtimeout=15000; then
