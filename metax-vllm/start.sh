@@ -2,7 +2,7 @@
 # metax-vllm/start.sh — launch the FlagGems Metax dev container on the
 # upstream Metax vllm base image.
 #
-# Base image:  harbor.baai.ac.cn/flaggems-vllm/vllm-metax:0.29.0-maca.ai3.9.0.9-torch2.10-py312-ubuntu24.04-amd64
+# Base image:  cr.metax-tech.com/public-ai-release/maca/vllm-metax:0.30.0-maca.ai3.9.0.1010-torch2.10-py312-ubuntu24.04-amd64
 #              (upstream Metax image — MACA + torch + vllm preinstalled;
 #              dev image flaggems-vllm-metax:dev)
 #
@@ -47,9 +47,9 @@ PLATFORM="metax"
 # flagos-runtime-<platform>-<toolkit> naming scheme, so override all three
 # pieces — same pattern hygon-vllm, nvidia-vllm, and mthreads-vllm use for
 # their own non-standard base images.
-BASE_IMAGE_REGISTRY="${BASE_IMAGE_REGISTRY:-harbor.baai.ac.cn}"
-BASE_IMAGE_NAME="${BASE_IMAGE_NAME:-${BASE_IMAGE_REGISTRY}/flaggems-vllm/vllm-metax}"
-BASE_IMAGE_TAG="${BASE_IMAGE_TAG:-0.29.0-maca.ai3.9.0.9-torch2.10-py312-ubuntu24.04-amd64}"
+BASE_IMAGE_REGISTRY="${BASE_IMAGE_REGISTRY:-cr.metax-tech.com}"
+BASE_IMAGE_NAME="${BASE_IMAGE_NAME:-${BASE_IMAGE_REGISTRY}/public-ai-release/maca/vllm-metax}"
+BASE_IMAGE_TAG="${BASE_IMAGE_TAG:-0.30.0-maca.ai3.9.0.1010-torch2.10-py312-ubuntu24.04-amd64}"
 
 # Distinct dev image / default container name so a vllm-metax container
 # never collides with metax/start.sh on the same host. Named vllm-metax
