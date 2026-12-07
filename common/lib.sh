@@ -259,7 +259,10 @@ _build_dev() {
         # (without tag); the tag is always appended from BASE_IMAGE_TAG.
         local base_image
         base_image="$(base_image_ref)"
-        local build_ctr="flaggems-build-$$"
+        # Not declared local: the EXIT trap (_build_dev_cleanup) runs outside
+        # _build_dev's call frame when set -e fires, so a local variable would
+        # be unbound there under set -u.
+        build_ctr="flaggems-build-$$"
         local _username _uid _gid _extra_groups
         _username="$(id -un)"
         _uid="$(id -u)"
@@ -519,7 +522,7 @@ rm /tmp/node.tar.xz
 #      still terminates for the next retry instead of hanging indefinitely.
 _npm_installed=false
 for _npm_try in 1 2 3; do
-    if timeout --kill-after=10 600 npm install -g @anthropic-ai/claude-code @openai/codex tree-sitter-cli \
+    if timeout --kill-after=10 600 npm install -g @anthropic-ai/claude-code @openai/codex \
         --registry https://registry.npmmirror.com \
         --fetch-timeout=60000 --fetch-retries=2 \
         --fetch-retry-mintimeout=5000 --fetch-retry-maxtimeout=15000; then
@@ -533,6 +536,14 @@ if ! \$_npm_installed; then
     echo 'ERROR: npm install failed after 3 attempts' >&2
     exit 1
 fi
+# tree-sitter-cli post-install downloads a binary from GitHub; that fetch is not
+# covered by --registry and fails on hosts without direct GitHub access.
+# Install best-effort so a network blip here does not abort the whole build.
+npm install -g tree-sitter-cli \
+    --registry https://registry.npmmirror.com \
+    --fetch-timeout=60000 --fetch-retries=2 \
+    --fetch-retry-mintimeout=5000 --fetch-retry-maxtimeout=15000 \
+    || echo 'WARNING: tree-sitter-cli install failed, skipping'
 # dsh has no stable release yet — install best-effort, don't fail the build
 npm install -g pnpm @deepseek-ai/dsh@latest \
     || echo 'WARNING: dsh install failed, skipping'
