@@ -546,9 +546,14 @@ npm install -g tree-sitter-cli \
     || echo 'WARNING: tree-sitter-cli install failed, skipping'
 # dsh has no stable release yet — install best-effort, don't fail the build
 npm install -g pnpm @deepseek-ai/dsh@latest \
+    --registry https://registry.npmmirror.com \
     || echo 'WARNING: dsh install failed, skipping'
 # Set up dsh-tui profile as the target user so ~/.dsh lands in the correct home.
+# Configure npm/pnpm to use the npmmirror registry first so the plugin fetch
+# succeeds on hosts without direct access to the default npm registry.
 sudo -u '${_username}' sh -c '
+    npm config set registry https://registry.npmmirror.com
+    pnpm config set registry https://registry.npmmirror.com
     dsh plugin --profile dsh-tui add @deepseek-harness-tui/dsh-tui \
     && cd ~/.dsh/profiles/dsh-tui && pnpm approve-builds --all
 ' || echo 'WARNING: dsh-tui profile setup failed, skipping'
