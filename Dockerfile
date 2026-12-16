@@ -12,7 +12,7 @@
 #   PLATFORM=iluvatar              — TOOLKIT default: corex4.5.0
 #   PLATFORM=mthreads              — TOOLKIT default: musa5.2.0
 #   PLATFORM=kunlunxin             — TOOLKIT default: xre5.37.1
-#   PLATFORM=enflame               — TOOLKIT default: tops1.10.6
+#   PLATFORM=enflame               — TOOLKIT default: tops1.9.29
 #   TOOLKIT                        — override toolkit version (replaces per-platform default)
 #   BASE_IMAGE_TAG=2.3.0           — FlagOS base image version
 #

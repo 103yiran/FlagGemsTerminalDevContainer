@@ -2,7 +2,7 @@
 # enflame/start.sh — launch the FlagGems Enflame development container.
 #
 # Step 1: build (or skip) flaggems-enflame:dev from root Dockerfile
-#         using harbor.baai.ac.cn/flagos-runtime/flagos-runtime-enflame-tops1.10.6 as base
+#         using harbor.baai.ac.cn/flagos-runtime/flagos-runtime-enflame-tops1.9.29 as base
 # Step 2: start container with -itd (detached), then exec into it
 #
 # Usage:
@@ -25,7 +25,7 @@ readonly FLAGGEMS_ROOT="$(cd "$SCRIPT_DIR/../../FlagGems" && pwd)"
 
 # ── Platform identity ─────────────────────────────────────────────
 PLATFORM="enflame"
-TOOLKIT_VERSION="${TOOLKIT_VERSION:-tops1.10.6}"
+TOOLKIT_VERSION="${TOOLKIT_VERSION:-tops1.9.29}"
 
 # ── Platform hardware flags ───────────────────────────────────────
 # Enflame GCUs are accessed through the full host /dev tree, which requires
