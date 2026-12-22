@@ -2,7 +2,7 @@
 # hygon-vllm/start.sh — launch the FlagGems DCU dev container on the
 # Hygon DCU vllm base image.
 #
-# Base image:  harbor.sourcefind.cn:5443/hcu/admin/base/vllm:0.21.0-ubuntu22.04-dtk2604-py3.10
+# Base image:  harbor.sourcefind.cn:5443/hcu/admin/base/vllm:0.28.1-ubuntu22.04-dtk2610-py3.12
 #              (upstream Hygon DCU image — DTK + vllm preinstalled;
 #              dev image flaggems-vllm-dcu:dev)
 #
@@ -49,7 +49,7 @@ PLATFORM="hygon"
 # use for their own non-standard base images.
 BASE_IMAGE_REGISTRY="${BASE_IMAGE_REGISTRY:-harbor.sourcefind.cn:5443}"
 BASE_IMAGE_NAME="${BASE_IMAGE_NAME:-${BASE_IMAGE_REGISTRY}/hcu/admin/base/vllm}"
-BASE_IMAGE_TAG="${BASE_IMAGE_TAG:-0.21.0-ubuntu22.04-dtk2604-py3.10}"
+BASE_IMAGE_TAG="${BASE_IMAGE_TAG:-0.28.1-ubuntu22.04-dtk2610-py3.12}"
 
 # Distinct dev image / default container name so a vllm-dcu container never
 # collides with hygon/start.sh on the same host. Named vllm-dcu (vllm prefix)
