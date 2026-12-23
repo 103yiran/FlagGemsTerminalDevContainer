@@ -10,7 +10,7 @@ at the five Ascend variants specifically.
 |----------|-----------|------------|---------|--------------------------------------|
 | `nvidia/start.sh` | `nvidia` | `harbor.baai.ac.cn/flagos-app/vllm0.24.0-generic-13.3:2.2.0-0.3.0` | `cuda13.3` | `flaggems-nvidia:dev` / `flaggems-nvidia-dev-<user>` |
 | `nvidia-vllm/start.sh` | `nvidia` | `nvcr.io/nvidia/vllm:26.10.pre1-py3` | n/a (upstream image) | `flaggems-vllm-nvidia:dev` / `flaggems-vllm-nvidia-dev-<user>` |
-| `hygon/start.sh` | `hygon` | `harbor.baai.ac.cn/flagos-runtime/flagos-runtime-hygon-dtk26.04:2.1.2` | `dtk26.04` | `flaggems-hygon:dev` / `flaggems-hygon-dev-<user>` |
+| `hygon/start.sh` | `hygon` | `harbor.baai.ac.cn/flagos-runtime/flagos-runtime-hygon-dtk26.10:2.3.0` | `dtk26.10` | `flaggems-hygon:dev` / `flaggems-hygon-dev-<user>` |
 | `hygon-vllm/start.sh` | `hygon` | `harbor.sourcefind.cn:5443/hcu/admin/base/vllm:0.21.0-ubuntu22.04-dtk2604-py3.10` | n/a (upstream image) | `flaggems-vllm-dcu:dev` / `flaggems-vllm-dcu-dev-<user>` |
 | `cambricon/start.sh` | `cambricon` | `harbor.baai.ac.cn/flagos-runtime/flagos-runtime-cambricon-neuware4.7.2:2.1.2` | `neuware4.7.2` | `flaggems-cambricon:dev` / `flaggems-cambricon-dev-<user>` |
 | `ascend/start.sh` | `ascend` | `harbor.baai.ac.cn/flagos-runtime/flagos-runtime-ascend-cann9.0.0:2.2.0` | `cann9.0.0` | `flaggems-ascend:dev` / `flaggems-ascend-dev-<user>` |

@@ -5,7 +5,7 @@
 # Select the target platform via PLATFORM, TOOLKIT, and BASE_IMAGE_TAG build-args:
 #
 #   PLATFORM=nvidia     (default)  — TOOLKIT default: cuda13.3
-#   PLATFORM=hygon                 — TOOLKIT default: dtk26.04
+#   PLATFORM=hygon                 — TOOLKIT default: dtk26.10
 #   PLATFORM=cambricon             — TOOLKIT default: neuware4.7.2
 #   PLATFORM=ascend                — TOOLKIT default: cann9.0.0
 #   PLATFORM=metax                 — TOOLKIT default: maca3.8.1.3

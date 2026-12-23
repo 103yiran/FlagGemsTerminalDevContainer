@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # hygon/start.sh — launch the FlagGems Hygon development container.
 #
-# Base image:  harbor.baai.ac.cn/flagos-runtime/flagos-runtime-hygon-dtk26.04:2.1.2
-#              (toolkit dtk26.04; dev image flaggems-hygon:dev)
+# Base image:  harbor.baai.ac.cn/flagos-runtime/flagos-runtime-hygon-dtk26.10:2.3.0
+#              (toolkit dtk26.10; dev image flaggems-hygon:dev)
 #
 # Options and examples:  ./hygon/start.sh --help
 # Host requirements: export http_proxy/https_proxy if GitHub/GitCode are
@@ -17,7 +17,7 @@ readonly FLAGGEMS_ROOT="$(cd "$SCRIPT_DIR/../../FlagGems" && pwd)"
 
 # ── Platform identity ─────────────────────────────────────────────
 PLATFORM="hygon"
-TOOLKIT_VERSION="${TOOLKIT_VERSION:-dtk26.04}"
+TOOLKIT_VERSION="${TOOLKIT_VERSION:-dtk26.10}"
 
 # ── Platform hardware flags ───────────────────────────────────────
 platform_hardware_args() {
