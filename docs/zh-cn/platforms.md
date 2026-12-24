@@ -20,7 +20,7 @@
 | `ascend-vllm-950dt/start.sh` | `ascend` | `m.daocloud.io/quay.io/ascend/vllm-ascend:v0.30.0rc2-a5` | 无（上游镜像，950DT 构建） | `flaggems-vllm-ascend-950dt:dev` / `flaggems-vllm-ascend-950dt-dev-<用户名>` |
 | `metax/start.sh` | `metax` | `harbor.baai.ac.cn/flagos-runtime/flagos-runtime-metax-maca3.8.1.3:2.1.2` | `maca3.8.1.3` | `flaggems-metax:dev` / `flaggems-metax-dev-<用户名>` |
 | `metax-vllm/start.sh` | `metax` | `harbor.baai.ac.cn/flaggems-vllm/vllm-metax:0.29.0-maca.ai3.9.0.9-torch2.10-py312-ubuntu24.04-amd64` | 无（上游镜像） | `flaggems-vllm-metax:dev` / `flaggems-vllm-metax-dev-<用户名>` |
-| `iluvatar/start.sh` | `iluvatar` | `harbor.baai.ac.cn/flagos-runtime/flagos-runtime-iluvatar-corex4.5.0:2.1.2` | `corex4.5.0` | `flaggems-iluvatar:dev` / `flaggems-iluvatar-dev-<用户名>` |
+| `iluvatar/start.sh` | `iluvatar` | `harbor.baai.ac.cn/flagos-runtime/flagos-runtime-iluvatar-corex4.5.0:2.3.0` | `corex4.5.0` | `flaggems-iluvatar:dev` / `flaggems-iluvatar-dev-<用户名>` |
 | `mthreads/start.sh` | `mthreads` | `harbor.baai.ac.cn/flagos-runtime/flagos-runtime-mthreads-musa5.2.0:2.1.2` | `musa5.2.0` | `flaggems-mthreads:dev` / `flaggems-mthreads-dev-<用户名>` |
 | `mthreads-vllm/start.sh` | `mthreads` | `registry.mthreads.com/mcconline/inference/vllm/vllm-openai:v0.32.0` | 无（上游镜像） | `flaggems-vllm-mthreads:dev` / `flaggems-vllm-mthreads-dev-<用户名>` |
 | `kunlunxin/start.sh` | `kunlunxin` | `harbor.baai.ac.cn/flagos-runtime/flagos-runtime-kunlunxin-xre5.37.1:2.3.0` | `xre5.37.1` | `flaggems-kunlunxin:dev` / `flaggems-kunlunxin-dev-<用户名>` |

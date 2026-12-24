@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # iluvatar/start.sh — launch the FlagGems Iluvatar development container.
 #
-# Base image:  harbor.baai.ac.cn/flagos-runtime/flagos-runtime-iluvatar-corex4.5.0:2.1.2
+# Base image:  harbor.baai.ac.cn/flagos-runtime/flagos-runtime-iluvatar-corex4.5.0:2.3.0
 #              (toolkit corex4.5.0; dev image flaggems-iluvatar:dev)
 #
 # Options and examples:  ./iluvatar/start.sh --help
